@@ -2,6 +2,7 @@
   "name": "Greenhouse Architect 3D",
   "description": "A comprehensive 3D greenhouse design and planning tool that calculates materials, construction stages, and provides AI-driven structural advice.",
   "requestFramePermissions": [
-    "camera"
+    "camera",
+    "geolocation"
   ]
 }

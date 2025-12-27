@@ -8,55 +8,64 @@ export enum ConstructionStage {
 
 export enum MaterialType {
   WOOD = 'Wood',
-  ALUMINUM = 'Aluminum'
+  ALUMINUM = 'Aluminum',
+  STEEL = 'Galvanized Steel'
 }
 
-export enum RoofStyle {
-  GABLED = 'Gabled',
-  LEAN_TO = 'Lean-to'
+export enum GreenhouseScale {
+  RESIDENTIAL = 'Residential',
+  COMMERCIAL = 'Commercial Range'
 }
 
-export enum LightType {
-  LED = 'Full Spectrum LED',
-  HPS = 'High Pressure Sodium',
-  CMH = 'Ceramic Metal Halide'
+export enum HydroponicSystem {
+  NONE = 'None',
+  NFT = 'NFT Gutters',
+  FLOOD_TABLE = 'Ebb & Flow Tables',
+  DRIP = 'Drip Irrigation'
 }
 
-export interface LightingConfig {
-  enabled: boolean;
-  type: LightType;
-  intensity: number; // 0 to 1
-  colorTemperature: number; // 2000 to 7000 (Kelvin)
+export interface CoolingConfig {
+  wetPadEnabled: boolean;
+  fanCount: number;
+  padThickness: number; // in cm
 }
 
-export enum VentType {
-  ROOF = 'Roof Vent',
-  LOUVER = 'Side Louver',
-  FAN = 'Exhaust Fan'
+export enum HeaterType {
+  NONE = 'None',
+  GAS_FORCED = 'Gas Forced Air',
+  ELECTRIC = 'Electric Radiant',
+  BIOMASS = 'Biomass Boiler'
 }
 
-export interface VentilationConfig {
-  enabled: boolean;
-  type: VentType;
-  quantity: number;
+export enum ACType {
+  NONE = 'None',
+  SPLIT_SYSTEM = 'Split System',
+  CENTRAL_AC = 'Industrial Central AC'
 }
 
-export type WallPlacement = 'front' | 'back' | 'left' | 'right';
+export interface HVACConfig {
+  heatingType: HeaterType;
+  heatingPower: number; // kW
+  coolingType: ACType;
+  coolingCapacity: number; // BTU/h or kW
+  circulationFans: number;
+}
 
-export interface DoorConfig {
+export enum LayoutObjectType {
+  BENCH = 'Bench',
+  PATHWAY = 'Pathway',
+  IRRIGATION = 'Irrigation Line',
+  HVAC_UNIT = 'HVAC Unit'
+}
+
+export interface LayoutObject {
+  id: string;
+  type: LayoutObjectType;
+  x: number; // relative to center 0-1 or absolute meters
+  z: number;
   width: number;
-  height: number;
-  wall: WallPlacement;
-  offset: number; // Distance from center of the wall
-}
-
-export interface WindowConfig {
-  enabled: boolean;
-  width: number;
-  height: number;
-  wall: WallPlacement;
-  count: number;
-  elevation: number; // Height from ground
+  length: number;
+  rotation?: number; // in degrees
 }
 
 export interface GreenhouseDimensions {
@@ -64,6 +73,8 @@ export interface GreenhouseDimensions {
   width: number;
   height: number;
   roofPitch: number;
+  spanCount: number; // For commercial multi-span
+  layout: LayoutObject[];
 }
 
 export interface MaterialItem {
@@ -71,6 +82,18 @@ export interface MaterialItem {
   quantity: number;
   unit: string;
   category: string;
+  unitCost?: number;
+}
+
+export interface PriceEntry {
+  name: string;
+  cost: number;
+}
+
+export interface PriceReport {
+  locationName: string;
+  currency: string;
+  prices: PriceEntry[];
 }
 
 export enum Severity {
@@ -95,4 +118,77 @@ export interface OptimizationReport {
   suggestions: string[];
   estimatedSavings: string;
   wasteReductionTips: string[];
+}
+
+export enum RoofStyle {
+  GABLE = 'Gable',
+  ARC = 'Arc',
+  LEAN_TO = 'Lean-to'
+}
+
+export enum LightType {
+  LED = 'LED',
+  HPS = 'High Pressure Sodium',
+  CMH = 'Ceramic Metal Halide'
+}
+
+export interface LightingConfig {
+  enabled: boolean;
+  type: LightType;
+  intensity: number;
+  colorTemperature: number;
+}
+
+export type WallPlacement = 'front' | 'back' | 'left' | 'right';
+
+export interface DoorConfig {
+  width: number;
+  height: number;
+  wall: WallPlacement;
+  offset: number;
+}
+
+export enum VentType {
+  ROOF = 'Roof',
+  SIDE_WALL = 'Side Wall'
+}
+
+export interface VentilationConfig {
+  enabled: boolean;
+  type: VentType;
+  quantity: number;
+}
+
+export interface WindowConfig {
+  enabled: boolean;
+  width: number;
+  height: number;
+  wall: WallPlacement;
+  count: number;
+  elevation: number;
+  offset: number;
+}
+
+export enum SolarPanelType {
+  MONO = 'Monocrystalline',
+  THIN_FILM = 'Semi-Transparent Thin Film',
+  BIFACIAL = 'Bifacial'
+}
+
+export interface SolarConfig {
+  enabled: boolean;
+  type: SolarPanelType;
+  coverage: number;
+}
+
+export interface GroundingSource {
+  uri: string;
+  title: string;
+}
+
+export interface EnvironmentData {
+  uvIndex: number;
+  peakSunHours: number;
+  summary: string;
+  sources: GroundingSource[];
 }
